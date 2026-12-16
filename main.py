@@ -62,6 +62,7 @@ class Game:
         self.score = 0
         self.lives = START_LIVES
         self.game_over = False
+        self.paused = False
 
     # ---------------- 입력 ----------------
     def handle_events(self):
@@ -70,6 +71,12 @@ class Game:
                 self.running = False
             elif self.on_title:
                 self.handle_title_event(event)  # 시작 화면 입력은 여기서만 처리
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_p and not self.game_over:
+                self.paused = not self.paused
+            elif self.paused:
+                # 일시정지 중에는 종료 입력만 처리하고 적 생성과 발사를 막는다.
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                    self.running = False
             elif event.type == SPAWN_ENEMY and not self.game_over:
                 enemy = Enemy()
                 self.enemies.add(enemy)
@@ -98,6 +105,8 @@ class Game:
 
     # ---------------- 갱신 ----------------
     def update(self):
+        if self.paused:
+            return
         if self.game_over:
             return  # 게임 오버면 화면(배경 포함)을 멈춤.
 
@@ -171,6 +180,12 @@ class Game:
         # TODO(F3): 화면 왼쪽 위에 현재 점수를 "SCORE: 120" 형태로 표시할 것.
         if self.game_over:
             self.draw_game_over()
+        elif self.paused:
+            self.screen.blit(self.dark_shade, (0, 0))
+            self.draw_text(
+                "PAUSED", self.big_font, YELLOW,
+                center=(WIDTH // 2, HEIGHT // 2)
+            )
         pygame.display.flip()
 
     def draw_title(self):

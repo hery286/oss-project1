@@ -154,7 +154,7 @@ class Game:
 
     def format_play_time(self):
         minutes, seconds = divmod(self.play_time_ms // 1000, 60)
-        return f"TIME: {minutes:02d}:{seconds:02d}"
+        return f"TIME: {minutes:02d}m {seconds:02d}s"
 
     def draw(self):
         self.background.draw(self.screen)
@@ -195,7 +195,6 @@ class Game:
     def draw_game_over(self):
         """게임 오버 화면. self.game_over 가 True 일 때 draw() 가 부른다."""
         # TODO(F4): 화면 가운데에 "GAME OVER" 와 이번 판 점수를 표시할 것.
-        # TODO(F5): 최고 점수("HIGH SCORE: 300")와 재시작 안내("Press R to restart")도 표시할 것.
         cx = WIDTH // 2
         cy = HEIGHT // 2
 
@@ -212,7 +211,7 @@ class Game:
             WHITE,
             center=(cx, cy + 10)
         )
-
+        # TODO(F5): 최고 점수("HIGH SCORE: 300")와 재시작 안내("Press R to restart")도 표시할 것.
         self.draw_text(
             f"HIGH SCORE: {self.high_score}",
             self.font,
